@@ -1,0 +1,50 @@
+# SolarClock settings. Restart the service after editing:
+#   sudo systemctl restart solarclock
+
+[location]
+# Decimal degrees. North and east are positive; west longitudes are negative.
+# SET THESE to your own coordinates (right-click a spot in Google Maps to copy them).
+# The example below is Greenwich, London.
+latitude = 51.4779
+longitude = -0.0015
+
+# Leave at 0 for standard almanac sunrise and sunset (sea-level horizon).
+# Only raise it if you have a clear view to a distant, lower horizon.
+elevation_m = 0
+
+# Shown small at the bottom of the screen. Use "" to hide it.
+name = ""
+
+[time]
+# An IANA zone name such as "America/Chicago" (change it along with the location),
+# or "system" to use the Pi's own setting.
+timezone = "Europe/London"
+# "12h" or "24h"
+format = "12h"
+
+[display]
+# How many times the hand steps forward per temporal hour (15 degrees of dial).
+# 8 by day means a refresh every 5-10 minutes depending on the season.
+steps_per_hour = 8
+# Same, per night hour (a watch is three night hours). Lower = fewer refreshes at night.
+night_steps_per_hour = 4
+# "dark": colours on a black face. "light": colours on a white face.
+theme = "dark"
+# 0, or 180 if the Pi is mounted with the screen upside down.
+rotate = 0
+# Show the moon on the dial, running by its own rise and set, drawn in its current phase.
+moon = true
+
+[schedule]
+# Slim coloured bands just outside the dial between local clock times
+# (standard or daylight time, whichever is in force), 24-hour "HH:MM".
+# A band may run past midnight. Later bands are drawn over earlier ones.
+# Colours: white, yellow, red, blue, green. Delete these or use bands = [] for none.
+bands = [
+  { from = "22:00", to = "06:00", colour = "white" },   # sleep
+  { from = "09:00", to = "12:00", colour = "yellow" },  # work
+  { from = "13:00", to = "17:00", colour = "yellow" },  # work, after lunch
+]
+
+# Optional single-time wedges, e.g.  marks = [ { time = "18:00", colour = "green" } ]
+marks = []

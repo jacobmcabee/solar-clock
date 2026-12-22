@@ -1,0 +1,2 @@
+# Installed by install.sh. numpy and Pillow come from apt on the Pi.
+inky>=2.3
